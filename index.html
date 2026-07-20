@@ -1,1 +1,264 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта процесса</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --ink: #1a1d23;
+    --muted: #6b7280;
+    --line: #e3e6ec;
+    --card: #ffffff;
+    --ok: #16a34a;
+    --ok-soft: rgba(22,163,74,0.10);
+    --warn: #d97706;
+    --warn-soft: rgba(217,119,6,0.10);
+    --bad: #dc2626;
+    --bad-soft: rgba(220,38,38,0.08);
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 56px 24px 100px; }
+
+  /* hero */
+  .hero { margin-bottom: 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; margin-bottom: 16px; }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 620px; }
+  .legend { display: flex; gap: 20px; margin-top: 26px; flex-wrap: wrap; font-size: 13.5px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+  .chip { width: 11px; height: 11px; border-radius: 3px; }
+  .chip.ok { background: var(--ok); }
+  .chip.warn { background: var(--warn); }
+  .chip.bad { background: var(--bad); }
+
+  /* stream header */
+  .stream-head { margin: 56px 0 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 14px; }
+  .stream-head .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+  .stream-head.tenders .tag { background: rgba(110,168,254,0.14); color: var(--accent); }
+  .stream-head.repeat .tag { background: rgba(62,207,142,0.14); color: var(--ok); }
+  .stream-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .stream-head .share { margin-left: auto; font-size: 14px; color: var(--muted); }
+
+  /* step cards */
+  .step {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 26px; margin-bottom: 16px;
+    border-left: 4px solid var(--line);
+    position: relative;
+    box-shadow: 0 1px 3px rgba(20,30,50,0.04);
+  }
+  .step.ok { border-left-color: var(--ok); }
+  .step.warn { border-left-color: var(--warn); }
+  .step.bad { border-left-color: var(--bad); }
+
+  .step-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .step-num {
+    flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px;
+    background: #eef1f6; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--muted);
+  }
+  .step-title { font-size: 18px; font-weight: 650; }
+  .step-badge {
+    margin-left: auto; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 20px;
+  }
+  .step.ok .step-badge { background: var(--ok-soft); color: var(--ok); }
+  .step.warn .step-badge { background: var(--warn-soft); color: var(--warn); }
+  .step.bad .step-badge { background: var(--bad-soft); color: var(--bad); }
+
+  .step-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .step-body { grid-template-columns: 1fr; } .page {padding: 40px 18px 80px;} h1{font-size:32px;} }
+  .cell .label { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .cell .text { font-size: 14.5px; color: var(--ink); }
+  .cell.loss .text { color: var(--bad); }
+  .cell.watch .text { color: var(--warn); }
+  .cell.good .text { color: var(--ok); }
+  .full { grid-column: 1 / -1; }
+
+  .connector { height: 22px; display: flex; justify-content: center; align-items: center; }
+  .connector::before { content: ""; width: 2px; height: 100%; background: var(--line); }
+
+  .note { margin-top: 10px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* summary */
+  .summary { margin-top: 64px; padding: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 3px rgba(20,30,50,0.04); }
+  .summary h3 { font-size: 20px; margin-bottom: 18px; }
+  .summary ul { list-style: none; }
+  .summary li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 12px; align-items: flex-start; }
+  .summary li:last-child { border-bottom: none; }
+  .summary li .dot { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; margin-top: 8px; }
+  .summary li .dot.bad { background: var(--bad); }
+  .summary li .dot.warn { background: var(--warn); }
+  .summary li .dot.ok { background: var(--ok); }
+
+  /* next step */
+  .next { margin-top: 28px; padding: 32px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 18px; box-shadow: 0 1px 3px rgba(20,30,50,0.04); }
+  .next .eyebrow-sm { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+  .next h3 { font-size: 20px; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .next p { font-size: 15px; margin-bottom: 14px; }
+  .next p:last-child { margin-bottom: 0; }
+  .next .why { list-style: none; margin: 0 0 18px; }
+  .next .why li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 12px; align-items: flex-start; }
+  .next .why li:last-child { border-bottom: none; }
+  .next .why li .n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; background: rgba(37,99,235,0.10); color: var(--accent); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .next .rule { margin-top: 18px; padding: 16px 18px; background: #f4f7fe; border-radius: 12px; font-size: 15px; color: var(--ink); }
+  .next .rule b { color: var(--accent); }
+
+  .foot { margin-top: 40px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="eyebrow">Диагностика процессов</div>
+    <h1>Как сейчас устроена работа —<br>и где она проседает</h1>
+    <p>Взгляд со стороны на два денежных потока компании. Зелёным отмечено то, что работает; жёлтым — где есть вопросы; красным — где теряются деньги или возможности.</p>
+    <div class="legend">
+      <span><i class="chip ok"></i> работает</span>
+      <span><i class="chip warn"></i> есть вопросы</span>
+      <span><i class="chip bad"></i> узкое место</span>
+    </div>
+  </div>
+
+  <!-- ПОТОК 1: ТЕНДЕРЫ -->
+  <div class="stream-head tenders">
+    <span class="tag">Поток 1</span>
+    <h2>Тендеры</h2>
+    <span class="share">≈ 15% выручки · новые клиенты</span>
+  </div>
+
+  <div class="step warn">
+    <div class="step-top"><div class="step-num">1</div><div class="step-title">Мониторинг тендеров</div><div class="step-badge">есть вопросы</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Агрегатор + площадки вручную. Ищет руководитель отдела (~час в день), собственник дополнительно раз в неделю.</div></div>
+      <div class="cell watch"><div class="label">На что смотрим</div><div class="text">Весь поиск держится на ручном ежедневном действии одного человека.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step bad">
+    <div class="step-top"><div class="step-num">2</div><div class="step-title">Отбор — идти или нет</div><div class="step-badge">узкое место</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Решение по составу, заказчику, сумме, срокам. Финальную цену утверждает собственник лично.</div></div>
+      <div class="cell loss"><div class="label">Где теряется</div><div class="text">Часть тендеров пропускается просто потому, что не успели рассчитать или не было регистрации на площадке. Это упущенные контракты, а не «плохие» тендеры.</div></div>
+    </div>
+    <div class="note">Раньше был регламент по цене — сейчас всё завязано на собственнике.</div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step warn">
+    <div class="step-top"><div class="step-num">3</div><div class="step-title">Расчёт цены</div><div class="step-badge">есть вопросы</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Менеджер считает в Excel-калькуляторе. Минимум — по целесообразности и обороту с поставщиком.</div></div>
+      <div class="cell watch"><div class="label">На что смотрим</div><div class="text">Прогноз падения цены делается на глаз, уже после расчёта. Историю снижений по заказчику при этом не смотрят.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step ok">
+    <div class="step-top"><div class="step-num">4</div><div class="step-title">Подача заявки</div><div class="step-badge">работает</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Есть шаблоны. На малых площадках — минуты, на больших — до пары часов.</div></div>
+      <div class="cell good"><div class="label">Плюс</div><div class="text">Отлажено, шаблонизировано — это сильная часть.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step ok">
+    <div class="step-top"><div class="step-num">5</div><div class="step-title">Торги</div><div class="step-badge">работает</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Тендерный специалист ведёт снижение. Есть заранее заданный предел, при перспективе — согласуют доп. шаги.</div></div>
+      <div class="cell good"><div class="label">Плюс</div><div class="text">Предел задан заранее — защита от ухода в минус.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step warn">
+    <div class="step-top"><div class="step-num">6</div><div class="step-title">Контракт → поставка → деньги</div><div class="step-badge">есть вопросы</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Товар Macron со склада или под заказ из Италии, прочее — под контракт. Дебиторка в отдельном Excel.</div></div>
+      <div class="cell watch"><div class="label">На что смотрим</div><div class="text">Учёт есть, но живёт отдельными файлами, не связанными между собой.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step bad">
+    <div class="step-top"><div class="step-num">7</div><div class="step-title">Аналитика по итогам</div><div class="step-badge">узкое место</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Тендеры заносятся в таблицу, но результат (выиграли / сколько заработали) фиксируется не всегда. Разбор проигрышей — выборочно.</div></div>
+      <div class="cell loss"><div class="label">Где теряется</div><div class="text">Заносится вход, теряется выход. Значительная часть записей — без финального статуса. Компания не видит своей воронки и не учится на своих тендерах.</div></div>
+    </div>
+  </div>
+
+  <!-- ПОТОК 2: ПОВТОРНЫЕ ПРОДАЖИ -->
+  <div class="stream-head repeat">
+    <span class="tag">Поток 2</span>
+    <h2>Повторные продажи</h2>
+    <span class="share">≈ 85% выручки · постоянные клиенты</span>
+  </div>
+
+  <div class="step bad">
+    <div class="step-top"><div class="step-num">1</div><div class="step-title">База клиентов</div><div class="step-badge">узкое место</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Несколько разрозненных Excel по видам спорта и типам клиентов.</div></div>
+      <div class="cell loss"><div class="label">Где теряется</div><div class="text">Не видно, кто когда покупал. Клиента, который перестал заказывать, никто не замечает — он тихо уходит.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step bad">
+    <div class="step-top"><div class="step-num">2</div><div class="step-title">Работа с базой</div><div class="step-badge">узкое место</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Рассылку делает менеджер (Ильмира), примерно раз в 2 месяца. Кому что предложить — решает собственник по опыту.</div></div>
+      <div class="cell loss"><div class="label">Где теряется</div><div class="text">Часть клиентов выпадает — всех в голове не удержать. Момент сезонной закупки не всегда ловится вовремя.</div></div>
+    </div>
+  </div>
+  <div class="connector"></div>
+
+  <div class="step bad">
+    <div class="step-top"><div class="step-num">3</div><div class="step-title">Входящие обращения</div><div class="step-badge">узкое место</div></div>
+    <div class="step-body">
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Постоянные клиенты обращаются сами. По словам собственника — пару лет не успевали обрабатывать весь входящий поток.</div></div>
+      <div class="cell loss"><div class="label">Где теряется</div><div class="text">Тёплый спрос, за который не надо бороться, — и он ронялся из-за нехватки рук. Самые лёгкие деньги уходят.</div></div>
+    </div>
+  </div>
+
+  <!-- ГЛАВНОЕ -->
+  <div class="summary">
+    <h3>Что связывает всю картину</h3>
+    <ul>
+      <li><span class="dot bad"></span><div><b>Всё держится на собственнике.</b> Отбор, цена, память о клиентах, кому что предложить — замкнуто на одном человеке. Состав отдела менялся (5 → 1 → 2), а система оставалась в голове, а не в процессах.</div></li>
+      <li><span class="dot bad"></span><div><b>Основные деньги — там, где меньше всего системы.</b> 85% выручки дают повторные продажи, но именно этот поток ведётся хаотичнее всего.</div></li>
+      <li><span class="dot warn"></span><div><b>Заносят вход, теряют выход.</b> И в тендерах, и в клиентах фиксируется начало, но не результат — поэтому не видно, где реально теряются деньги.</div></li>
+      <li><span class="dot ok"></span><div><b>Есть на чём строить.</b> Шаблоны, калькулятор, предел цены на торгах, агрегатор — рабочие части уже есть. Это не хаос с нуля, а система, которая переросла свои инструменты.</div></li>
+    </ul>
+  </div>
+
+  <!-- СЛЕДУЮЩИЙ ШАГ -->
+  <div class="next">
+    <div class="eyebrow-sm">Что дальше</div>
+    <h3>С чего начинаем</h3>
+    <p>Строить с нуля ничего не нужно. Рабочие части уже есть — их нужно связать между собой и вывести из головы в процесс. Начинать логично не по порядку карты, а с того места, где теряется больше всего.</p>
+    <p><b>Первое — повторные продажи и база клиентов.</b></p>
+    <ul class="why">
+      <li><span class="n">1</span><div>Здесь основные деньги — около 85% выручки, и здесь же все три шага в красной зоне. Отдача от наведения порядка выше, чем в любой другой точке карты.</div></li>
+      <li><span class="n">2</span><div>База клиентов — не отдельный блок, а фундамент. Заказчик из тендера и постоянный клиент — это один и тот же человек. Как только есть единая картина «кто, что и когда покупал», тендерный поток ложится на неё сам.</div></li>
+      <li><span class="n">3</span><div>Результат виден быстро и без ломки текущей работы: клиенты перестают тихо уходить, входящие обращения перестают теряться.</div></li>
+    </ul>
+    <div class="rule"><b>Сначала процесс, потом инструмент.</b> Первый шаг — описать, как эта работа должна идти: кто ведёт клиента, где фиксируется покупка, кто и когда видит, что клиент пропал. Инструмент подбирается под описанный процесс, а не наоборот.</div>
+  </div>
+
+  <div class="foot">Диагностическая карта · черновик для обсуждения · данные качественные, без точных цифр</div>
+
+</div>
+</body>
+</html>

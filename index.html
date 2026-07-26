@@ -134,7 +134,7 @@
   .sum-item .si-title { font-size: 15.5px; font-weight: 650; margin-bottom: 4px; }
   .sum-item .si-text { font-size: 13.8px; color: var(--muted); }
   .sum-item .si-go { flex-shrink: 0; font-size: 12.5px; color: var(--accent); font-weight: 600; align-self: center; }
-  @media (max-width: 560px) { .sum-item .si-go { display: none; } }
+  @media (max-width: 560px) { .si-go-txt { display: none; } .sum-item .si-go { font-size: 17px; } }
   .flash { animation: flash 1.6s ease-out; }
   @keyframes flash { 0%,20% { background: #fff8e1; } 100% { background: var(--card); } }
 
@@ -828,7 +828,11 @@
           body.appendChild(w); body.appendChild(t); body.appendChild(x);
           var go = document.createElement('span');
           go.className = 'si-go';
-          go.textContent = 'к разбору →';
+          var goTxt = document.createElement('span');
+          goTxt.className = 'si-go-txt';
+          goTxt.textContent = 'к разбору ';
+          go.appendChild(goTxt);
+          go.appendChild(document.createTextNode('→'));
           b.appendChild(body); b.appendChild(go);
           b.addEventListener('click', function () {
             activate(item.tab, false);

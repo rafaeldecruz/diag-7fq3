@@ -114,6 +114,44 @@
 
   .foot { margin-top: 40px; font-size: 13px; color: var(--muted); text-align: center; }
 
+
+  /* сводка */
+  .sum-group { margin-bottom: 34px; }
+  .sum-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sum-head h3 { font-size: 18px; font-weight: 700; }
+  .sum-count { font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+  .sum-group.bad .sum-count { background: var(--bad-soft); color: var(--bad); }
+  .sum-group.warn .sum-count { background: var(--warn-soft); color: var(--warn); }
+  .sum-group.ok .sum-count { background: var(--ok-soft); color: var(--ok); }
+  .sum-item { display: flex; gap: 13px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 11px; padding: 14px 16px; margin-bottom: 8px; cursor: pointer; font-family: inherit; transition: border-color .12s, box-shadow .12s; }
+  .sum-item:hover { box-shadow: 0 2px 8px rgba(20,30,50,0.07); }
+  .sum-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sum-group.bad .sum-item { border-left-color: var(--bad); }
+  .sum-group.warn .sum-item { border-left-color: var(--warn); }
+  .sum-group.ok .sum-item { border-left-color: var(--ok); }
+  .sum-item .si-body { flex: 1; min-width: 0; }
+  .sum-item .si-where { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .sum-item .si-title { font-size: 15.5px; font-weight: 650; margin-bottom: 4px; }
+  .sum-item .si-text { font-size: 13.8px; color: var(--muted); }
+  .sum-item .si-go { flex-shrink: 0; font-size: 12.5px; color: var(--accent); font-weight: 600; align-self: center; }
+  @media (max-width: 560px) { .sum-item .si-go { display: none; } }
+  .flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { 0%,20% { background: #fff8e1; } 100% { background: var(--card); } }
+
+  /* дорожная карта */
+  .rm { position: relative; padding-left: 26px; }
+  .rm::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .rm-stage { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 28px 0 12px; position: relative; }
+  .rm-stage:first-child { margin-top: 0; }
+  .rm-stage.now { color: var(--accent); }
+  .rm-item { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 13px 16px; margin-bottom: 8px; }
+  .rm-item::before { content: ""; position: absolute; left: -24px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--line); border: 2px solid var(--bg); }
+  .rm-item.done::before { background: var(--ok); }
+  .rm-item.now::before { background: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  .rm-item.next::before { background: var(--card); border: 2px solid var(--line); }
+  .rm-item .ri-t { font-size: 15px; font-weight: 620; }
+  .rm-item .ri-d { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+
   /* tabs */
   .tabs { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -24px 8px; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tab { flex-shrink: 0; background: none; border: none; font-family: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); padding: 15px 16px 13px; cursor: pointer; border-bottom: 2.5px solid transparent; white-space: nowrap; transition: color .12s, border-color .12s; }
@@ -131,13 +169,34 @@
 <div class="page">
 
   <nav class="tabs">
-    <button class="tab active" data-tab="tenders">Тендеры</button>
+    <button class="tab active" data-tab="sum">Сводка</button>
+    <button class="tab" data-tab="tenders">Тендеры</button>
     <button class="tab" data-tab="sales">Продажи</button>
     <button class="tab" data-tab="buy">Закупки и склад</button>
     <button class="tab" data-tab="mp">Маркетплейсы</button>
+    <button class="tab" data-tab="rm">Дорожная карта</button>
   </nav>
 
-  <section class="panel-tab active" id="tab-tenders">
+  <section class="panel-tab active" id="tab-sum">
+
+  <div class="hero">
+    <div class="eyebrow">Диагностика процессов</div>
+    <h1>Сводка по всем направлениям</h1>
+    <p>Все точки из четырёх разделов, собранные по состоянию. Нажмите на любую, чтобы перейти к разбору.</p>
+    <div class="legend">
+      <span><i class="chip bad"></i> узкое место</span>
+      <span><i class="chip warn"></i> есть вопросы</span>
+      <span><i class="chip ok"></i> работает</span>
+    </div>
+  </div>
+
+  <div id="sum-out"></div>
+
+  <div class="foot">Диагностическая карта · черновик для обсуждения · данные качественные, без точных цифр</div>
+
+  </section>
+
+  <section class="panel-tab" id="tab-tenders" data-block>
 
 
   <div class="hero">
@@ -271,7 +330,7 @@
 
   </section>
 
-  <section class="panel-tab" id="tab-sales">
+  <section class="panel-tab" id="tab-sales" data-block>
 
   <div class="hero">
     <div class="eyebrow">Диагностика процессов</div>
@@ -296,7 +355,7 @@
       <div class="cell"><div class="label">Как сейчас</div><div class="text">Руководитель отдела, специалист по тендерам, менеджер по развитию. По словам собственника, задачи по сути ставит он — напрямую или через руководителя, проверяет тоже он или руководитель.</div></div>
       <div class="cell watch"><div class="label">Что это значит</div><div class="text">Руководитель отдела есть, но управление на нём не замкнуто: поток задач идёт от собственника. Отдел не может работать автономно — его загрузка и приоритеты задаются извне.</div></div>
     </div>
-    <div class="note">Состав менялся: было 5 человек, потом 1, сейчас 3.</div>
+    <div class="note">Состав менялся: было пять человек, потом один.</div>
   </div>
   <div class="connector"></div>
 
@@ -333,7 +392,7 @@
     <div class="step-top"><div class="step-num">5</div><div class="step-title">Кто назначает цену</div><div class="step-badge">есть вопросы</div></div>
     <div class="step-body">
       <div class="cell"><div class="label">Как сейчас</div><div class="text">Коммерческое предложение и цену готовит любой, кто отвечает за заказ: менеджер, специалист по тендерам, руководитель отдела или собственник. Заявки и статусы ведутся в отчёте по заказам (Excel).</div></div>
-      <div class="cell watch"><div class="label">Что это значит</div><div class="text">У цены нет единого владельца. В тендерах финальную цену утверждает собственник — там контроль есть. В прямых продажах цена остаётся на том, кто взял заказ, и на каком основании она поставлена, видно только из самого файла.</div></div>
+      <div class="cell watch"><div class="label">Что это значит</div><div class="text">У цены нет единого владельца. В тендерах финальную цену утверждает собственник — там контроль есть. В прямых продажах цена остаётся на том, кто взял заказ.</div></div>
     </div>
   </div>
   <div class="connector"></div>
@@ -360,7 +419,7 @@
   <div class="step warn">
     <div class="step-top"><div class="step-num">8</div><div class="step-title">Ввод новых сотрудников</div><div class="step-badge">есть вопросы</div></div>
     <div class="step-body">
-      <div class="cell"><div class="label">Как сейчас</div><div class="text">Вводная часть, знакомство с продукцией (частично собственник, частично отдел закупок, частично самостоятельно), обучение принципам работы и отчётности, практические задания в виде КП. Есть шаблоны и образцы. До первого результата — от полугода до двух-трёх месяцев.</div></div>
+      <div class="cell"><div class="label">Как сейчас</div><div class="text">Вводная часть, знакомство с продукцией (частично собственник, частично отдел закупок, частично самостоятельно), обучение принципам работы и отчётности, практические задания в виде КП. Есть шаблоны и образцы. До первого результата — от нескольких недель до двух-трёх месяцев.</div></div>
       <div class="cell watch"><div class="label">Что это значит</div><div class="text">Обучение расходует время собственника и отдела закупок — тех, кто уже загружен. Новый человек первые месяцы добавляет нагрузку, а не снимает её, и это стоит учитывать при планировании найма к сезону.</div></div>
     </div>
   </div>
@@ -380,7 +439,7 @@
 
   </section>
 
-  <section class="panel-tab" id="tab-buy">
+  <section class="panel-tab" id="tab-buy" data-block>
 
   <div class="hero">
     <div class="eyebrow">Диагностика процессов</div>
@@ -487,7 +546,7 @@
 
   </section>
 
-  <section class="panel-tab" id="tab-mp">
+  <section class="panel-tab" id="tab-mp" data-block>
 
   <div class="hero">
     <div class="eyebrow">Диагностика процессов</div>
@@ -585,21 +644,205 @@
 
   </section>
 
+  <section class="panel-tab" id="tab-rm">
+
+  <div class="hero">
+    <div class="eyebrow">Диагностика процессов</div>
+    <h1>Ход работы</h1>
+    <p>Что уже разобрано и что в работе сейчас. Свежее — сверху.</p>
+  </div>
+
+  <div class="rm">
+
+    <div class="rm-stage now">В работе</div>
+    <div class="rm-item now">
+      <div class="ri-t">Разбор открыт для обсуждения</div>
+      <div class="ri-d">Диагностика по четырём направлениям опубликована. Замечания и уточнения по любому разделу можно вносить.</div>
+    </div>
+
+    <div class="rm-stage">Маркетплейсы</div>
+    <div class="rm-item now">
+      <div class="ri-t">Уточняющие вопросы — ждут ответа</div>
+      <div class="ri-d">Четыре вопроса: используется ли внутренняя реклама площадок, окупается ли она, что чаще создаёт проблемы, что происходит с возвратами. Менеджер направления в отпуске.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Разбор направления опубликован</div>
+      <div class="ri-d">Площадки и история, роли, ассортимент и карточки, операционка, экономика канала, продвижение, динамика и планы.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Ответы получены</div>
+      <div class="ri-d">От собственника — по всем блокам, кроме продвижения и возвратов.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Вопросы подготовлены и отправлены</div>
+      <div class="ri-d">Площадки, ассортимент, операционка, экономика, нагрузка и планы.</div>
+    </div>
+
+    <div class="rm-stage">Закупки и склад</div>
+    <div class="rm-item done">
+      <div class="ri-t">Разбор направления опубликован</div>
+      <div class="ri-d">Зона ответственности, поставщики и условия, склад, учёт остатков, отгрузка, переделки заказов, нагрузка в сезон.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Описание работы от руководителя отдела</div>
+      <div class="ri-d">Развёрнутый ответ изнутри отдела: как распределяется неделя, где чаще всего идёт не по плану, как часто приходится переделывать.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Ответы получены</div>
+      <div class="ri-d">Состав, логика закупки, поставщики, склад, деньги, нагрузка.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Вопросы подготовлены и отправлены</div>
+      <div class="ri-d">С учётом того, что уже обсуждалось по тендерам, — без повторов.</div>
+    </div>
+
+    <div class="rm-stage">Отдел продаж</div>
+    <div class="rm-item done">
+      <div class="ri-t">Разбор направления опубликован</div>
+      <div class="ri-d">Состав и управление, источники заявок, путь сделки, две ветки исполнения, цена, план и заработок, нагрузка, ввод новых людей.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Ответы получены</div>
+      <div class="ri-d">Роли и подчинение, путь заявки по шагам, контроль результата, мотивация, обучение.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Вопросы подготовлены и отправлены</div>
+      <div class="ri-d">Состав и роли, как идёт продажа, контроль и результат, нагрузка, обучение.</div>
+    </div>
+
+    <div class="rm-stage">Тендеры и постоянные клиенты</div>
+    <div class="rm-item done">
+      <div class="ri-t">Карта направления показана и подтверждена</div>
+      <div class="ri-d">Картина сверена: в основном совпала с тем, как это видит собственник.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Разбор рабочей таблицы</div>
+      <div class="ri-d">Полугодовой массив записей: что заполняется, что теряется, где обрывается воронка.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Ответы получены</div>
+      <div class="ri-d">Мониторинг, отбор, расчёт цены, торги, подача, товар, деньги, аналитика, работа с постоянными клиентами.</div>
+    </div>
+    <div class="rm-item done">
+      <div class="ri-t">Первый список вопросов подготовлен</div>
+      <div class="ri-d">Точка входа в диагностику — тендерный поток и повторные продажи.</div>
+    </div>
+
+  </div>
+
+  <div class="foot">Диагностическая карта · черновик для обсуждения · данные качественные, без точных цифр</div>
+
+  </section>
+
+
 </div>
 
 <script>
   var tabs = document.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.panel-tab');
+
+  function activate(name, scrollTop) {
+    for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+    for (var k = 0; k < panels.length; k++) panels[k].classList.remove('active');
+    for (var t = 0; t < tabs.length; t++) {
+      if (tabs[t].getAttribute('data-tab') === name) tabs[t].classList.add('active');
+    }
+    var p = document.getElementById('tab-' + name);
+    if (p) p.classList.add('active');
+    if (scrollTop !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   for (var i = 0; i < tabs.length; i++) {
     tabs[i].addEventListener('click', function () {
-      var name = this.getAttribute('data-tab');
-      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
-      for (var k = 0; k < panels.length; k++) panels[k].classList.remove('active');
-      this.classList.add('active');
-      document.getElementById('tab-' + name).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      activate(this.getAttribute('data-tab'), true);
     });
   }
+
+  /* Сводка собирается из блоков — правки в разделах отражаются здесь автоматически */
+  (function buildSummary() {
+    var out = document.getElementById('sum-out');
+    if (!out) return;
+    var groups = { bad: [], warn: [], ok: [] };
+    var sections = document.querySelectorAll('.panel-tab[data-block]');
+
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      var tabName = sec.id.replace('tab-', '');
+      var stream = '';
+      var kids = sec.children;
+      for (var c = 0; c < kids.length; c++) {
+        var node = kids[c];
+        if (node.classList.contains('stream-head')) {
+          var h2 = node.querySelector('h2');
+          stream = h2 ? h2.textContent.trim() : '';
+        }
+        if (node.classList.contains('step')) {
+          var st = node.classList.contains('bad') ? 'bad' : (node.classList.contains('warn') ? 'warn' : 'ok');
+          var tEl = node.querySelector('.step-title');
+          var cEl = node.querySelector('.cell.loss .text, .cell.watch .text, .cell.good .text');
+          groups[st].push({
+            tab: tabName,
+            where: stream,
+            title: tEl ? tEl.textContent.trim() : '',
+            text: cEl ? cEl.textContent.trim() : '',
+            el: node
+          });
+        }
+      }
+    }
+
+    var order = [
+      { key: 'bad',  label: 'Узкие места' },
+      { key: 'warn', label: 'Есть вопросы' },
+      { key: 'ok',   label: 'Работает' }
+    ];
+
+    for (var g = 0; g < order.length; g++) {
+      var key = order[g].key;
+      var list = groups[key];
+      if (!list.length) continue;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'sum-group ' + key;
+
+      var head = document.createElement('div');
+      head.className = 'sum-head';
+      head.innerHTML = '<h3>' + order[g].label + '</h3><span class="sum-count">' + list.length + '</span>';
+      wrap.appendChild(head);
+
+      for (var n = 0; n < list.length; n++) {
+        (function (item) {
+          var b = document.createElement('button');
+          b.className = 'sum-item';
+          var body = document.createElement('div');
+          body.className = 'si-body';
+          var w = document.createElement('div');
+          w.className = 'si-where';
+          w.textContent = item.where;
+          var t = document.createElement('div');
+          t.className = 'si-title';
+          t.textContent = item.title;
+          var x = document.createElement('div');
+          x.className = 'si-text';
+          x.textContent = item.text;
+          body.appendChild(w); body.appendChild(t); body.appendChild(x);
+          var go = document.createElement('span');
+          go.className = 'si-go';
+          go.textContent = 'к разбору →';
+          b.appendChild(body); b.appendChild(go);
+          b.addEventListener('click', function () {
+            activate(item.tab, false);
+            item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            item.el.classList.remove('flash');
+            void item.el.offsetWidth;
+            item.el.classList.add('flash');
+          });
+          wrap.appendChild(b);
+        })(list[n]);
+      }
+      out.appendChild(wrap);
+    }
+  })();
 </script>
 </body>
 </html>
